@@ -8,6 +8,8 @@ Build a single-threaded, single-instrument program that replays recorded events,
 
 Before implementing, write a short design note covering public operations, storage/index choices, ownership, invariants, expected complexity and errors. Choose interfaces and containers yourself. Standard containers are encouraged; do not use educational containers merely to demonstrate every prior module. Earlier parser/session code may be reused when its contract fits.
 
+Skim the requirements below, then read **Start here** in the [module brief](BRIEF.md). You can jot initial questions in `questions.md` and open the staged hints when you get stuck.
+
 ### Steps
 
 1. Design, implement and verify the application below.

@@ -18,7 +18,7 @@ Use `cpp-session-handoff` when resuming or wrapping up. Resume with the current 
 | Correctness and required acceptance evidence verified on the current implementation | Load `cpp-idioms-review` automatically as the second part of a full review | Report only useful C++20/API improvements; optional taste does not block progress |
 | Implementation review complete; “continue” to debugging | Prepare the module’s planned challenge using its teacher notes and latest difficulty rating | Give the full contract up front, then allow independent investigation |
 | Debugging solution ready for review | Load `cpp-correctness-review` in its debugging context; retain the local Socratic/no-spoiler rules | Verify the solution on request, ask for the 1–5 rating, and record it; no duplicate full idioms pass unless changed code warrants it |
-| Module implementation/debugging review complete | Load `cpp-module-quiz` automatically for the curriculum quiz step | Ask five questions one at a time; accept “skip” or “stop”; a score never gates completion |
+| Module implementation/debugging review complete | Revisit any saved `questions.md` questions with the learner, then load `cpp-module-quiz` automatically | The learner explains their initial questions first; discuss remaining gaps without spoilers, then ask five questions one at a time; accept “skip” or “stop”; neither questions nor score gate completion |
 | Phase completed, quiz finished/skipped, “wrap up,” or resume | Load `cpp-session-handoff` | Save concise evidence, open IDs, phase and one next action; avoid duplicate logs already written by a review |
 | “Continue” after module wrap-up | Check the existing completion contract and any explicit learner exceptions | Advance one module when supported; never silently mark unresolved evidence verified |
 
@@ -42,7 +42,7 @@ The learner may keep `questions.md` beside the current exercise or debugging REA
 
 - **During implementation:** do not watch, inspect or answer the scratchpad merely because it changes. A direct request such as “let’s address Q2” authorizes that question; retain the one-question Socratic approach when the learner is stuck.
 - **At requested review:** read the current challenge's questions alongside the implementation. Honor a code-only or partial review request. Distinguish questions the learner demonstrably answered through their work from unresolved uncertainties; working code alone is not proof of understanding.
-- **After the review findings:** address unresolved in-scope questions one at a time, with brief explanations and a reasoning question as appropriate. Do not dump answers or expose debugging fixes. Let this discussion precede the scheduled quiz; a pause or skip takes priority.
+- **After review findings:** discuss a saved question early if the learner asks; otherwise keep it for the end-of-module question discussion after debugging review and before the five-question quiz. Ask for the learner's explanation first, then clarify uncertainty one at a time. Do not dump answers or expose debugging fixes; a pause or skip takes priority.
 - **When addressed:** preserve the original question and learner guess, move the entry to Addressed, and append a dated, concise takeaway based on the actual discussion. Do not invent answers or mark a question addressed just because an explanation was offered without resolving the uncertainty.
 - **At wrap-up:** keep unanswered items in Open, mark future-module topics deferred with a reason when useful, and link outstanding IDs/file paths from progress.md. Resume from those records without reopening addressed items or beginning an unrequested lecture.
 
@@ -64,7 +64,13 @@ Load the installed skill's SKILL.md through the available skill catalog when its
 
 Use a structured question tool for the quiz only when its actual contract permits assessment questions. Otherwise use text choices. Do not switch modes, label the answer recommended, or treat a default/timeout as an answer. Wait for each explicit answer. Log only the actual score or skip/partial status; never infer mastery from participation.
 
+## Interview question bank
+
+At module wrap-up, add reusable interview prompts and concise answer criteria to the [question bank](question-bank.md). Include important concepts and design decisions the learner handled well as well as topics worth revisiting. Reuse stable IDs for equivalent prompts. Keep personal scratchpad wording in the module notes. When a prior topic fits a later quiz, reuse a bank prompt within the existing five questions and record its ID, date and observed outcome in the quiz log for future spaced review.
+
 ## Preserve momentum and evidence
+
+Supply routine test wiring, build targets and assertion helpers when useful. The learner chooses meaningful cases and expected results and writes the checks that exercise the learning target. When build or test infrastructure itself is the module objective, leave that part to the learner.
 
 - Reuse applicable current verification. Do not rerun an unchanged full suite just to enter a second review phase.
 - Keep `bug`, `test-gap`, and actionable `design` findings distinct. Follow reviews.md for single-line stable IDs and resolution evidence.
@@ -74,6 +80,10 @@ Use a structured question tool for the quiz only when its actual contract permit
 - Module 11 has one combined implementation/debugging challenge. The capstone's own defects and regression work provide debugging practice; do not add a separate challenge.
 
 ## Document format
+
+Each exercise folder should have a learner-facing `BRIEF.md` linked from its README Goal. Write a missing brief when a module starts, following [the brief framework](brief-framework.md). Use the visible Start here section and leave the three hint levels collapsed until the learner needs them. A brief adds no requirements, contains no solution, and never points at debugging-challenge contents.
+
+Before reading the brief, the learner skims the exercise contract and may record genuine uncertainties under `## Open` in its existing `questions.md` format. Do not generate empty question files. At the scheduled quiz step, revisit saved questions with the learner as described above.
 
 Each exercise README uses `## For you` with `### Goal`, `### Steps`, `### Build`, `### Check`, and `### Scope`, then `## For the teacher` with collapsible notes. Debugging READMEs use the same split, with Scope only when needed. Preserve public contracts, input grammars and existing anchors when moving content.
 

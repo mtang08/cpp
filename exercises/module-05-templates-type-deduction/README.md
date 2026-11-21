@@ -6,6 +6,8 @@
 
 Constrained diagnostic formatting.
 
+Skim the requirements below, then read **Start here** in the [module brief](BRIEF.md). You can jot initial questions in `questions.md` and open the staged hints when you get stuck.
+
 ### Steps
 
 1. Implement the requirements and run the checks below.
@@ -23,6 +25,8 @@ Integers use decimal notation, booleans use true/false, strings are double-quote
 ### Check
 
 Exact-output tests for each category, empty inputs, escapes, negative integers, numeric limits and both container types. Compile-time checks must distinguish supported and unsupported types. Explain why overload/constraint selection treats strings correctly.
+
+Include `test_support.hpp` and call `check_output(label, actual, expected)` from your tests. Run `make run` and `make run-sanitized` here.
 
 Use the [shared build rules](../../curriculum.md#build-rules). Brief explanations of design choices are enough.
 

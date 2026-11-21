@@ -6,6 +6,8 @@
 
 Repair an unfamiliar processing component.
 
+Skim the requirements below, then read **Start here** in the [module brief](BRIEF.md). You can jot initial questions in `questions.md` and open the staged hints when you get stuck.
+
 ### Steps
 
 1. Investigate the supplied challenge and add focused regression checks.

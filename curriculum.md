@@ -6,10 +6,10 @@ Build C++ foundations, then an order-book replay application that can grow into 
 
 ### Module steps
 
-1. **Build and check:** implement the module and run its checks.
+1. **Build and check:** skim the README's Build, Check, and Scope; jot any initial uncertainties in the exercise's `questions.md` (if any); read **Start here** in the module brief (open hints when stuck), then implement the module and run its checks.
 2. **Review:** say “review.” The teacher checks correctness first, then C++ practices once requirements are met. Fix required findings and ask for re-review.
 3. **Debug:** investigate the supplied challenge independently, then request review and rate its difficulty. Module 11 combines implementation/debugging; the capstone uses its own project debugging.
-4. **Quick quiz:** five short questions, one at a time. Say “skip” if you want to move on; no retake is required.
+4. **Question review and quick quiz:** revisit any saved questions and try explaining your answers before discussing gaps with the teacher. Then answer five short quiz questions, one at a time. Say “skip” if you want to move on; no retake is required.
 5. **Continue or pause:** the teacher records progress. Say “continue” for the next step, or “wrap up” to stop.
 
 You never need to type a skill name. An interim “review just this part” stays scoped to that checkpoint.
@@ -48,16 +48,17 @@ After the initial modules, read *Effective Modern C++* a couple of hours weekly 
 
 ## Project expansion after the capstone
 
-These are roadmap milestones, not additional requirements for Modules 4–15. Specify one fully when it starts and keep a working system at every step. Revisit OS/networking concepts to explain concrete behavior rather than repeating entire courses.
+The post-capstone destination is a C++ crypto paper-trading system. The milestones below identify systems skills and acceptance evidence to carry into that project. Build the whole path early, then deepen feed correctness and operations. See the [project direction](context/README.md#november-project-decisions). Specify one fully when it starts and keep a working system at every step. Revisit OS/networking concepts to explain concrete behavior rather than repeating entire courses.
 
 | Milestone | Build and learn | Completion evidence |
 |---|---|---|
-| 1 — Feed simulator and connectivity | A local C++ feed simulator and connected consumer; framing, partial reads/writes, bounded input, sequence tracking and explicit disconnect behavior | Deterministic tests for fragmented/coalesced messages, gaps, duplicates, disconnects and reconnect policy; Linux build and basic profiling |
-| 2 — Order-entry lifecycle | A simulated venue accepting requests and emitting acknowledgments, rejections and fills; track pending/accepted/partial/terminal states | State-machine tests, correlation IDs, cancel/fill races and explicit handling of uncertain outcomes; no real trading required |
-| 3 — Concurrency and load | Introduce bounded queues and separate work only where useful; threads/jthread, mutexes, condition variables, cancellation and happens-before | Ordering, overload and shutdown tests; measured throughput/latency under a stated load; TSan where supported, separately from ASan |
-| 4 — Recovery and operations | Durable logs/checkpoints, restart/reconciliation, metrics and failure injection | Reproducible recovery without silent loss/duplication; documented consistency, resource limits and operational failure behavior |
+| First working version | One public feed and instrument, book updates, a recorder, a trivial paper strategy, simulated fills and position accounting | Replay a short recorded session and reproduce the decisions, fills and final position |
+| Feed correctness and connectivity | Exercise the consumer with a local feed fixture; framing, partial reads/writes, bounded input, sequence tracking and explicit disconnect behavior | Deterministic tests for fragmented/coalesced messages, gaps, duplicates, disconnects and reconnect policy; Linux build and basic profiling |
+| Order-entry lifecycle | A simulated venue accepting requests and emitting acknowledgments, rejections and fills; track pending/accepted/partial/terminal states | State-machine tests, correlation IDs, cancel/fill races and explicit handling of uncertain outcomes; no real trading required |
+| Concurrency and load | Introduce bounded queues and separate work only where useful; threads/jthread, mutexes, condition variables, cancellation and happens-before | Ordering, overload and shutdown tests; measured throughput/latency under a stated load; TSan where supported, separately from ASan |
+| Recovery and operations | Durable logs/checkpoints, restart/reconciliation, metrics and failure injection | Reproducible recovery without silent loss/duplication; documented consistency, resource limits and operational failure behavior |
 
-Add multiple instruments or richer binary protocols when an explicit milestone needs them. Begin concurrency with ordinary synchronization; atomics and lock-free designs are later choices, not prerequisites. Investigate allocation strategies/PMR, CPU-specific optimization or hardware interfaces only when measurements and interest justify them. Python remains outside the plan.
+Add multiple instruments or richer binary protocols when an explicit milestone needs them. Begin concurrency with ordinary synchronization; atomics and lock-free designs are later choices, not prerequisites. Investigate allocation strategies/PMR, CPU-specific optimization or hardware interfaces only when measurements and interest justify them. Python may be used for offline project analysis after Module 15.
 
 The target is reliable C++ systems engineering with a path toward live-trading platform work. The same foundation supports trading-facing execution work later. There is no assumed nanosecond target or guarantee of hiring readiness; independent debugging, design judgment and clear explanations matter alongside completed code.
 
@@ -72,7 +73,7 @@ Follow [the teaching workflow](context/teaching-workflow.md) for automatic skill
 - Work one module at a time; progress.md is authoritative for the current phase. Future specifications describe scope, not concurrent assignments.
 - Read the full roadmap, current progress and adjacent module specs before preparing/reviewing work. Preserve completed work; identify each module's new contribution instead of repeating prior drills.
 - Modules 1–14 have one bounded implementation exercise and a focused debugging session. Module 11 combines them; Module 15 uses its own project debugging and regression work. Generate buggy code only when its session starts, calibrated to the latest rating; give the full challenge and let the learner investigate independently.
-- The learner writes core code and meaningful tests. The assistant may supply build support, fixtures and independent checks. Reviews identify problems without rewriting solutions unless asked.
+- The learner writes core code and meaningful tests. The assistant may supply build support, fixtures and independent checks. Reviews identify problems without rewriting solutions unless asked. For a disputed correctness finding, give the smallest input or event sequence that shows the failure, the observed or predicted state, and the contract it violates. Identify predicted failures as such so the learner can test them.
 - Specs define behavior, errors, invariants and acceptance evidence. Increasingly leave API, container and internal layout choices to the learner. Any missing material contract should be resolved before implementation, not introduced as a surprise at review.
 - Stop expanding a module when its checks pass and findings are addressed. Do not demand every possible abstraction, a fixed speedup, textbook completion or extra drills before moving on.
 

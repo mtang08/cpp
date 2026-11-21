@@ -6,6 +6,8 @@
 
 Package a replay skeleton.
 
+Skim the requirements below, then read **Start here** in the [module brief](BRIEF.md). You can jot initial questions in `questions.md` and open the staged hints when you get stuck.
+
 ### Steps
 
 1. Implement the requirements and run the checks below.

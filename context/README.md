@@ -1,6 +1,6 @@
 # Learning Goals and Background
 
-Last updated: 2026-10-03.
+Last updated 2026-11-19.
 
 This is the durable source of learner goals, background, and sequencing preferences. Read it before proposing curriculum changes or preparing future exercises. [AGENTS.md](../AGENTS.md) defines teaching rules, [curriculum.md](../curriculum.md) defines the module plan, and [progress.md](../progress.md) records exercise state and evidence. The July [curriculum critique](../curriculum_critique.md) is historical advice, not an additional assignment list.
 
@@ -35,7 +35,7 @@ The learner is more interested in application/system behavior at millisecond sca
 3. Continue evolving that project into a larger software system. Introduce networking and concurrency gradually when the project creates a concrete need for them.
 4. Read Effective Modern C++ alongside continued project work after the initial modules.
 
-**Keep Python outside the curriculum for now.** Interest in C++/Python job descriptions does not authorize adding Python exercises, tooling, or a parallel study track.
+**Language scope.** Modules 1–15 and the live trading system use C++. After the capstone, Python can support offline analysis of recorded sessions.
 
 ## Planning direction and boundaries
 
@@ -48,3 +48,11 @@ Success means independent engineering judgment supported by tests, debugging, an
 ## Reading and workflow preference — 2026-11-08
 
 Keep learner instructions concise and separate from agent-facing status/teaching notes. The learner reads the `For you` section of module READMEs and can skip the collapsed teacher section. Select the installed review, quiz and handoff skills at their normal curriculum steps without requiring manual skill names; [teaching-workflow.md](teaching-workflow.md) defines the routing and preserves pauses, accepted checkpoints and optional quiz skips.
+
+## November project decisions
+
+The November planning session records a target move into a C++ systems role at a quant firm around February 2028. The internal team switch has its own preparation workflow. Interview algorithm practice is mostly paused until about July 2027. Data structures needed for the project remain in scope.
+
+After the replay capstone, build a thin, end-to-end crypto paper-trading system and deepen it through successive working versions. A second asset class is a later test of the venue interface. The learner owns the architecture and implementation of each learning target. Prepare each pass brief when its starting code and learning objective are known.
+
+See the [curriculum roadmap](../curriculum.md#project-expansion-after-the-capstone) for the agreed project sequence and [progress.md](../progress.md) for phase and difficulty calibration. Venue research is deferred until requested.

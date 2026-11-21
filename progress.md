@@ -2,7 +2,36 @@
 
 ## Current Module
 
-- Module 4 debugging reviewed; difficulty 3/5. Scheduled module quiz next (optional). Implementation checkpoint accepted; M04-006 remains open for deferred test evidence.
+- Module 4 debugging and quiz wrapped up. Implementation checkpoint accepted; M04-006 remains open for deferred test evidence. Next: Module 5 implementation when requested.
+
+## Target dates for Modules 5–15
+
+Proposed 2026-11-21, assuming about 10 focused hours per week. Dates include implementation, debugging, review and handoff. Revisit the estimate after Module 6 using actual hours for both modules.
+
+| Module | Target finish |
+|---|---|
+| 5 — Templates and type deduction | Nov 29, 2026 |
+| 6 — Containers and element lifetime | Dec 13 |
+| 7 — Algorithms, lambdas and views | Dec 20 |
+| 8 — Layout and measurement | Jan 3, 2027 |
+| 9 — Compile-time computation | Jan 10 |
+| 10 — Dispatch choices | Jan 17 |
+| 11 — Undefined-behavior debugging | Jan 24 |
+| 12 — Parsing and errors | Jan 31 |
+| 13 — Ownership and API design | Feb 7 |
+| 14 — Build and test integration | Feb 14 |
+| 15 — Order-book replay capstone | Mar 7 |
+
+Module 8 spans the year-end holidays. The capstone has three weeks for design and replay, differential testing, then measurement and review. The first paper-trading pass follows Module 15.
+
+## 2026-11-21 — Module 4 wrap-up
+
+- Debugging verification: `make run` and `make run-sanitized` passed all ten supplied checks at review. Keep the next debugging challenge at difficulty 3/5.
+- Quiz: 2/5. Correct on constness through `std::move` and forwarding a caller’s lvalue. Reviewed named parameters as lvalue expressions, implicit move on return from a by-value parameter, and observation of updated contents through a const reference.
+
+## 2026-11-20 — Module briefs
+
+- Integrated learner briefs for Modules 5–15. Each exercise Goal links to its brief, with a visible starting point and three optional hint levels.
 
 ## 2026-11-08 — Debugging solution review
 
