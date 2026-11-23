@@ -69,7 +69,7 @@ The target is reliable C++ systems engineering with a path toward live-trading p
 
 Follow [the teaching workflow](context/teaching-workflow.md) for automatic skill routing and phase transitions. Load skills at the relevant step; do not ask the learner to invoke them. Module contracts live in their learner sections, and module-specific teaching notes live below them. Keep status in progress.md.
 
-- `context/README.md`: goals and preferences. `curriculum.md`: sequence and scope. Exercise READMEs: behavior and acceptance contracts. `progress.md`: current task and demonstrated learning. `AGENTS.md`: teaching rules. The July critique is historical.
+- `context/README.md`: goals and preferences. `curriculum.md`: sequence and scope. Exercise READMEs: behavior and acceptance contracts. `progress.md`: current task and demonstrated learning. `AGENTS.md`: teaching rules.
 - Work one module at a time; progress.md is authoritative for the current phase. Future specifications describe scope, not concurrent assignments.
 - Read the full roadmap, current progress and adjacent module specs before preparing/reviewing work. Preserve completed work; identify each module's new contribution instead of repeating prior drills.
 - Modules 1–14 have one bounded implementation exercise and a focused debugging session. Module 11 combines them; Module 15 uses its own project debugging and regression work. Generate buggy code only when its session starts, calibrated to the latest rating; give the full challenge and let the learner investigate independently.

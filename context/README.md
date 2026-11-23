@@ -2,7 +2,7 @@
 
 Last updated 2026-11-19.
 
-This is the durable source of learner goals, background, and sequencing preferences. Read it before proposing curriculum changes or preparing future exercises. [AGENTS.md](../AGENTS.md) defines teaching rules, [curriculum.md](../curriculum.md) defines the module plan, and [progress.md](../progress.md) records exercise state and evidence. The July [curriculum critique](../curriculum_critique.md) is historical advice, not an additional assignment list.
+This is the durable source of learner goals, background, and sequencing preferences. Read it before proposing curriculum changes or preparing future exercises. [AGENTS.md](../AGENTS.md) defines teaching rules, [curriculum.md](../curriculum.md) defines the module plan, and [progress.md](../progress.md) records exercise state and evidence.
 
 ## Primary motivation
 
