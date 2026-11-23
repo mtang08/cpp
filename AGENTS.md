@@ -34,6 +34,8 @@ Workspace: `playground/` for scratch, `exercises/module-XX-*/` for curriculum mo
 
 ## Implementation-First Mode
 
+- For module teaching, load the repository's [cpp-module-instructor skill](.agents/skills/cpp-module-instructor/SKILL.md) and dispatch the authorized phase to its prescribed agent and reasoning effort. This is standing authorization for the instructor to delegate those roles. A worker assigned a specific phase performs it directly. Honor an explicit request for a different setting or a single-agent session.
+
 - Follow [context/teaching-workflow.md](context/teaching-workflow.md) to select skills automatically at curriculum steps. A full review includes correctness then idioms once requirements are verified; the scheduled quiz and phase handoff need no separate skill invocation. This standing learner request supersedes older skill wording requiring an explicit quiz request or forbidding these transitions. Respect partial checkpoints, pauses, and accepted deferrals; never force a quiz or add drills.
 - Keep module READMEs split into concise `For you` requirements and collapsible `For the teacher` notes. Keep current phase/evidence in `progress.md`; no hidden learner requirements in teacher notes.
 - Before preparing or reviewing a module, read the curriculum roadmap, current progress, and the current/adjacent exercise specs. Use the planned boundaries to avoid duplicate exercises and surprise requirements. Generate debugging challenges just in time, calibrated to the latest rating.

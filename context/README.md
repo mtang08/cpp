@@ -33,7 +33,7 @@ The learner is more interested in application/system behavior at millisecond sca
 1. Finish the initial C++ foundations before making networking and concurrency major implementation topics. Continue one module at a time; consult progress.md for the current phase.
 2. Build a **single-threaded order-book replay application** as the initial capstone, integrating module learning into a real project. Start with one instrument and a small documented event format. Recorded executions are inputs; a matching engine is a separate potential extension.
 3. Continue evolving that project into a larger software system. Introduce networking and concurrency gradually when the project creates a concrete need for them.
-4. Read Effective Modern C++ alongside continued project work after the initial modules.
+4. Starting with the first project pass after Module 15, include reading references beside the design decisions they support in each pass brief. Reserve a couple of hours per week for *Effective Modern C++*, choosing items relevant to the current C++ code. Draw on *Designing Data-Intensive Applications* when a systems decision warrants it, such as event ordering for recorder replay or recovery after a crash.
 
 **Language scope.** Modules 1–15 and the live trading system use C++. After the capstone, Python can support offline analysis of recorded sessions.
 

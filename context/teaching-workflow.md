@@ -10,6 +10,8 @@ Use `cpp-session-handoff` when resuming or wrapping up. Resume with the current 
 
 ## Route the module steps
 
+Use [cpp-module-instructor](../.agents/skills/cpp-module-instructor/SKILL.md) for the agent assignment and briefing at each transition below. The instructor handles learner interaction and owns the transition between phases.
+
 | Step / learner cue | Skill or action | Transition |
 |---|---|---|
 | `/qa <question>` / “save this question” | Load `cpp-qa` | Record in the current challenge's questions.md and briefly confirm; do not answer or inspect code |
