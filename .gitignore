@@ -5,3 +5,7 @@ buggy
 .env.*
 !.env.example
 /research/sources/
+/exercises/module-*/exercise-sanitized
+/exercises/module-*/exercise-no-elide
+/debugging/module-*/challenge
+/debugging/module-*/challenge-sanitized
