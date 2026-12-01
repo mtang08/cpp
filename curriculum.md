@@ -1,92 +1,70 @@
-# C++ Systems Engineering Curriculum
+# C++ systems engineering curriculum
 
-## For you
+Start with one instrument and one question. Given its recorded order events in arrival order, which orders are still active and how much remains on each? The first problem gives a small trace you can check by hand. You choose the representation, interface and tests. [First engineering problem](projects/order-book-replay/README.md) · [Current progress](progress.md)
 
-Build C++ foundations, then an order-book replay application that can grow into trading infrastructure. Work one module at a time. Each module starts with **For you**; the collapsed teacher section can be skipped.
+## How the project advances
 
-### Module steps
+Work on one engineering problem at a time. Before starting, agree on the user or operational need, required behavior, relevant constraints, failure cases and what observable result would settle the question. For performance work, define the workload and the quantity being measured.
 
-1. **Build and check:** skim the README's Build, Check, and Scope; jot any initial uncertainties in the exercise's `questions.md` (if any); read **Start here** in the module brief (open hints when stuck), then implement the module and run its checks.
-2. **Review:** say “review.” The teacher checks correctness first, then C++ practices once requirements are met. Fix required findings and ask for re-review.
-3. **Debug:** investigate the supplied challenge independently, then request review and rate its difficulty. Module 11 combines implementation/debugging; the capstone uses its own project debugging.
-4. **Question review and quick quiz:** revisit any saved questions and try explaining your answers before discussing gaps with the teacher. Then answer five short quiz questions, one at a time. Say “skip” if you want to move on; no retake is required.
-5. **Continue or pause:** the teacher records progress. Say “continue” for the next step, or “wrap up” to stop.
+Make a prediction and try your design. Compare what happened with what you expected. When the difference exposes a gap, consult a focused resource, change the implementation or experiment, and check again. At review, discuss a decision that mattered, the evidence behind it, and where the conclusion might change. A hand-checked example can settle a correctness question. A throughput claim needs a reproducible measurement. Use as much of the cycle as the problem warrants.
 
-You never need to type a skill name. An interim “review just this part” stays scoped to that checkpoint.
+At each handoff, the mentor proposes the next engineering objective and the evidence that would demonstrate it. Use the progression below as the default. Change the order or size of a problem when an observed limitation, an important gap or the learner’s interest gives a better reason to work on something else.
 
-### Questions while coding
+<a id="project-expansion-after-the-capstone"></a>
 
-Optionally jot questions in `questions.md` beside the challenge README under **Open**. Add your guess or a code location if useful. The teacher reads them at review, discusses them one at a time, and saves takeaways under **Addressed**. Say “let’s address Q2” for earlier help; unanswered questions can carry forward without blocking progress.
+## Engineering progression
 
-Or send **`/qa your question`** (or “save this question”): the teacher files it in the current challenge and briefly confirms. At review/wrap-up, the teacher also records meaningful stumbles and what helped in that file's **Stumbles** section. You do not need to maintain a separate obstacle log.
-
-### Build rules
-
-Use C++20, `-Wall -Wextra -Wpedantic`, and normal plus ASan/UBSan checks. From Module 7, add `-Wconversion -Wshadow` and separate library code from tests. Keep test checks active with `NDEBUG`. Use optimized, unsanitized builds for benchmarks.
-
-### Modules
-
-| Module | Build / practice |
+| Capability | Scenario and observable outcome |
 |---|---|
-| [Module 1 — Types, References, and const Correctness](exercises/module-01-types-references-const/README.md) | Practice types, references and const-correct function interfaces. |
-| [Module 2 — Ownership and Resource Management (RAII)](exercises/module-02-ownership-raii/README.md) | Practice ownership and deterministic cleanup in a resource-managing class. |
-| [Module 3 — The Rule of Five and Value Semantics](exercises/module-03-rule-of-five-value-semantics/README.md) | Implement an owning dynamic array of int to practice value semantics and the five special members. |
-| [Module 4 — Move Semantics Deep Dive](exercises/module-04-move-semantics/README.md) | Move-only buffer handoff across APIs. |
-| [Module 5 — Templates and Type Deduction](exercises/module-05-templates-type-deduction/README.md) | Constrained diagnostic formatting. |
-| [Module 6 — Containers, Storage, and Element Lifetime](exercises/module-06-stl-containers-iterators/README.md) | A bounded `vector<T>` implementation. |
-| [Module 7 — STL Algorithms, Lambdas, and Views](exercises/module-07-stl-algorithms-lambdas/README.md) | Deterministic event analytics. |
-| [Module 8 — Memory Layout and Performance Measurement](exercises/module-08-memory-layout-cache-performance/README.md) | Profile and compare event layouts. |
-| [Module 9 — Compile-Time Computation](exercises/module-09-compile-time-computation/README.md) | Validated event metadata. |
-| [Module 10 — Polymorphism and Dispatch Choices](exercises/module-10-polymorphism-virtual-static/README.md) | Compare event-handler boundaries. |
-| [Module 11 — Undefined Behavior and Debugging](exercises/module-11-undefined-behavior-debugging/README.md) | Repair an unfamiliar processing component. |
-| [Module 12 — Error Handling and Parsing](exercises/module-12-error-handling/README.md) | Parse replay events with useful diagnostics. |
-| [Module 13 — Ownership and API Design](exercises/module-13-smart-pointer-api-design/README.md) | A replay session with explicit dependencies. |
-| [Module 14 — Testable and Maintainable C++](exercises/module-14-testable-maintainable-cpp/README.md) | Package a replay skeleton. |
-| [Module 15 — Order-Book Replay Application](exercises/module-15-order-book-replay/README.md) | Single-instrument order-book replay, queries and measured performance. |
+| 1. Reconstruct state correctly | Start with typed events for one instrument. After each accepted or rejected event, explain and verify which orders remain. |
+| 2. Make replay usable by someone else | Once the state behavior holds, take a short recorded input from an operator. Reproduce the result on a second run and identify where a bad record affected replay. |
+| 3. Characterize capacity | An operator has a larger recording or a time budget. Establish throughput, memory use and variability on a stated workload. Use the evidence to evaluate one change. |
+| 4. Handle live input and load | A feed arrives in fragments and bursts. Show what happens when the consumer falls behind or disconnects. If shared or concurrent work becomes worthwhile, check ordering and shutdown against the single-threaded behavior. |
+| 5. Recover across failures | A producer and consumer can fail independently. State which events a recovering consumer may have missed or seen twice, then test the guarantee under interruption and retry. |
+| 6. Operate and evolve the system | Another engineer must distinguish a slow feed from a slow consumer and safely change one component. Use an incident scenario and a compatibility check to show they can do both. |
 
-After the initial modules, read *Effective Modern C++* a couple of hours weekly and apply useful lessons to the project. Reading is not a prerequisite for moving through exercises. Python is outside this plan.
+Each row gives the mentor a direction for a future problem. Specify the immediate problem when its starting state is known. Trading scenarios, including simulated order entry, can supply the motivating workload when useful.
 
-## Project expansion after the capstone
+## First two weeks and weekly rhythm
 
-The post-capstone destination is a C++ crypto paper-trading system. The milestones below identify systems skills and acceptance evidence to carry into that project. Build the whole path early, then deepen feed correctness and operations. See the [project direction](context/README.md#november-project-decisions). Specify one fully when it starts and keep a working system at every step. Revisit OS/networking concepts to explain concrete behavior rather than repeating entire courses.
+Begin replay in the first engineering session. Use up to two 90-minute foundation sessions over these first two weeks to refresh whichever basics the work brings into question. Good first candidates are object lifetime when data changes, standard container operations and invalidation, and how a caller observes an error. Use a normal and sanitized test run to revisit build tooling, undefined behavior and debugging on code you wrote. At the end of the second week, carry open questions into project work or the regular reading block. The bridge ends there.
 
-| Milestone | Build and learn | Completion evidence |
-|---|---|---|
-| First working version | One public feed and instrument, book updates, a recorder, a trivial paper strategy, simulated fills and position accounting | Replay a short recorded session and reproduce the decisions, fills and final position |
-| Feed correctness and connectivity | Exercise the consumer with a local feed fixture; framing, partial reads/writes, bounded input, sequence tracking and explicit disconnect behavior | Deterministic tests for fragmented/coalesced messages, gaps, duplicates, disconnects and reconnect policy; Linux build and basic profiling |
-| Order-entry lifecycle | A simulated venue accepting requests and emitting acknowledgments, rejections and fills; track pending/accepted/partial/terminal states | State-machine tests, correlation IDs, cancel/fill races and explicit handling of uncertain outcomes; no real trading required |
-| Concurrency and load | Introduce bounded queues and separate work only where useful; threads/jthread, mutexes, condition variables, cancellation and happens-before | Ordering, overload and shutdown tests; measured throughput/latency under a stated load; TSan where supported, separately from ASan |
-| Recovery and operations | Durable logs/checkpoints, restart/reconciliation, metrics and failure injection | Reproducible recovery without silent loss/duplication; documented consistency, resource limits and operational failure behavior |
+Budget roughly **6–8 hours per week**. A 6½-hour week could hold two 2-hour engineering sessions, 90 minutes of foundations, and an hour of algorithms or interview practice. Scale loosely around 60/25/15. On a busy week, keep whichever project session fits and resume at your usual pace. Change the maintenance share when an interview or another concrete need warrants it.
 
-Add multiple instruments or richer binary protocols when an explicit milestone needs them. Begin concurrency with ordinary synchronization; atomics and lock-free designs are later choices, not prerequisites. Investigate allocation strategies/PMR, CPU-specific optimization or hardware interfaces only when measurements and interest justify them. Python may be used for offline project analysis after Module 15.
+## Foundational reading
 
-The target is reliable C++ systems engineering with a path toward live-trading platform work. The same foundation supports trading-facing execution work later. There is no assumed nanosecond target or guarantee of hiring readiness; independent debugging, design judgment and clear explanations matter alongside completed code.
+The mentor supplies one reading objective alongside the engineering problem. Start with the first row during the two-week bridge, then follow the sequence below. Move on when you can explain the behavior in a fresh example. A brief discussion is enough. Skip familiar material and redirect a block when a project result raises a more consequential question.
 
-## For the teacher
+| Default order | Reading objective |
+|---|---|
+| 1. C++ state and lifetime | Use *A Tour of C++* on containers and resource management. For an ordinary container operation, predict which previously obtained references are still safe to use and explain why. |
+| 2. Event streams | Use *Kafka: The Definitive Guide* chapters 1 and 4. Given two consumers and a recorded position, explain what each can replay and what ordering it can observe. |
+| 3. System requirements and cost | Use *Designing Data-Intensive Applications* (DDIA) chapters 2 and 4. Turn a vague request for faster replay into a workload and measurement, then explain one storage trade-off it exposes. |
+| 4. Networking and operating systems | Revisit *Computer Networking: A Top-Down Approach* chapters 1–5 selectively. Trace a delayed message from application to receiver. Revisit scheduling or persistence in *Operating Systems: Three Easy Pieces* when the explanation depends on host behavior. |
+| 5. Reliability across components | Draw on remaining priority Kafka and DDIA selections. Given an acknowledgment followed by a crash, explain what the sender can conclude, what might recur after retry, and which guarantee would matter to a consumer. |
 
-<details>
-<summary>Workflow, scope, and continuity</summary>
+**Retained chapter priorities.** Kafka, 2nd ed. — P0 chapters 1, 3, 4, 6–8 and P1 chapters 9, 13, 14. DDIA, 2nd ed. — P0 chapters 2, 4–10, 12 and P1 chapters 1, 3, 13. Use these selections from the local systems-practice reading packs when choosing the next topic.
 
-Follow [the teaching workflow](context/teaching-workflow.md) for automatic skill routing and phase transitions. Load skills at the relevant step; do not ask the learner to invoke them. Module contracts live in their learner sections, and module-specific teaching notes live below them. Keep status in progress.md.
+**Just-in-time references.** Use *Effective C++* for resource management and interface decisions, *Effective Modern C++* for deduction and move semantics, and *C++ Concurrency in Action* when shared work raises an ordering or shutdown question. Advanced templates, lock-free structures and hardware tuning can wait for a problem that merits depth.
 
-- `context/README.md`: goals and preferences. `curriculum.md`: sequence and scope. Exercise READMEs: behavior and acceptance contracts. `progress.md`: current task and demonstrated learning. `AGENTS.md`: teaching rules.
-- Work one module at a time; progress.md is authoritative for the current phase. Future specifications describe scope, not concurrent assignments.
-- Read the full roadmap, current progress and adjacent module specs before preparing/reviewing work. Preserve completed work; identify each module's new contribution instead of repeating prior drills.
-- Modules 1–14 have one bounded implementation exercise and a focused debugging session. Module 11 combines them; Module 15 uses its own project debugging and regression work. Generate buggy code only when its session starts, calibrated to the latest rating; give the full challenge and let the learner investigate independently.
-- The learner writes core code and meaningful tests. The assistant may supply build support, fixtures and independent checks. Reviews identify problems without rewriting solutions unless asked. For a disputed correctness finding, give the smallest input or event sequence that shows the failure, the observed or predicted state, and the contract it violates. Identify predicted failures as such so the learner can test them.
-- Specs define behavior, errors, invariants and acceptance evidence. Increasingly leave API, container and internal layout choices to the learner. Any missing material contract should be resolved before implementation, not introduced as a surprise at review.
-- Stop expanding a module when its checks pass and findings are addressed. Do not demand every possible abstraction, a fixed speedup, textbook completion or extra drills before moving on.
+## Modules
 
-### Engineering practice
+The old route placed fourteen modules before replay. It offered concrete contracts, useful sanitizer practice and review history, but also scheduled a second container implementation, separate replay components and a debugging/quiz cycle for most modules. The project can exercise these decisions on the same evolving code. Existing exercises, briefs and debugging materials stay available in their original directories.
 
-Use C++20 and `-Wall -Wextra -Wpedantic`. Run normal and ASan/UBSan builds for runnable exercises. Introduce `-Wconversion -Wshadow` from Module 7 and resolve or explain diagnostics. Tests must remain effective with NDEBUG. Keep sanitized and optimized benchmark builds separate.
+| Earlier module | Evidence at transition and disposition |
+|---|---|
+| 1–3 · References, RAII, value semantics | Completed and archived in place. The progress log records ownership and lifetime practice, the owning array, reviewed fixes and debugging. Reuse those lessons when reasoning about replay state. |
+| 4 · Moves and forwarding | Retain the accepted implementation checkpoint. Debugging and quiz finished. M04-006 remains deferred test evidence. |
+| 5 · Templates and deduction | Park the unfinished formatter and its review findings. The recorded snapshot passed limited checks. Reopen the exercise by choice or consult its material for a concrete generic-programming problem. |
+| 6–7 · Containers, iterators and algorithms | Integrate standard-library choices and lifetime reasoning into replay and its queries. Archive the bounded-vector and analytics assignments as references. |
+| 8 · Layout and measurement | Integrate when a realistic workload makes cost worth investigating. Keep its measurement guidance for that comparison. |
+| 9–10 · Compile-time computation and dispatch | Defer until a real constraint or variation in behavior makes a comparison useful. |
+| 11 · Undefined behavior and debugging | Integrate into project failures and sanitizer investigations. Retain the standalone challenge spec for an explicitly requested debugging session. |
+| 12–14 · Parsing, ownership APIs, build and test | Integrate error behavior and test/build basics from the first problem. Return to parser, component lifetime and packaging requirements when the project acquires those boundaries. |
+| 15 · Replay capstone | Replace with the sustained project. The old spec supplies recorded-event semantics and candidate future workloads. Its file format, differential testing and performance study can each become a later problem. |
 
-From Module 7, separate reusable code from tests and introduce headers/sources naturally; templates can remain in headers. Build support may be supplied until Module 14 makes build ownership explicit. Formatting and static analysis support implementation rather than becoming separate projects.
+At the transition, Modules 6–15 contain plans and study material. The repository has no recorded implementations for those modules. The dated [progress record](progress.md) preserves the earlier reviews and open findings.
 
-Completion means the behavior and edge cases work, ownership/invariants can be explained, meaningful tests pass, and review issues are resolved. Record whether a skill was demonstrated independently or corrected after feedback. Sanitizers complement reasoning; they do not prove correctness. Use subsequent module requirements to revisit weaknesses naturally.
+## Build rules
 
-Performance work follows: correct baseline, defined workload, profiling, one relevant change, correctness recheck and a short report. Document compiler, machine, input and variability. Throughput and latency are different metrics; batch runtime divided by event count is not a measured latency distribution. Linux tooling comes with later systems work; use tools available on the development machine now.
-
-Preserve explicit accepted checkpoints and deferred evidence; a formatting change is not permission to reopen them. The module READMEs retain the full requirements even where this index summarizes them.
-
-</details>
+Use C++20 with `-Wall -Wextra -Wpedantic`. Run ordinary tests and an ASan/UBSan build for memory and undefined-behavior checks. Use optimized, unsanitized builds for performance comparisons and checks that work with `NDEBUG` in release tests. Legacy Modules 7–15 also specify `-Wconversion -Wshadow` and separation of reusable code from tests.

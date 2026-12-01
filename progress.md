@@ -1,12 +1,27 @@
 # Progress
 
-## Current Module
+## Current problem
 
-- Module 4 debugging and quiz wrapped up. Implementation checkpoint accepted; M04-006 remains open for deferred test evidence. Next: Module 5 implementation when requested.
+**2026-12-01 · Ready to start.** [Reconstruct the open orders](projects/order-book-replay/README.md) is the first project problem. The event contract and example recording are ready. Implementation, experiments and validation are pending.
 
-## Target dates for Modules 5–15
+**Next session.** Reach [milestone 1](projects/order-book-replay/README.md#milestones). From an empty book, replay the two adds and get one runnable check to confirm the outcomes, active counts (0 → 1 → 2), and both lookups after each step. Once it passes, the next objective is the partial execution and rejected execution in milestone 2. If interrupted, resume at the first unchecked or failing row.
 
-Proposed 2026-11-21, assuming about 10 focused hours per week. Dates include implementation, debugging, review and handoff. Revisit the estimate after Module 6 using actual hours for both modules.
+## Engineering evidence
+
+- **Prior finding relevant to the reading.** In Module 4, the learner explained how replacing a buffer's allocation affects a pointer into its old storage while a reference to the buffer object still observes its current contents. [October implementation checkpoint](#2026-10-10--implementation-checkpoint-handoff)
+- **Replay.** No experiments or blockers recorded yet.
+
+## Foundation checkpoints carried forward
+
+- Modules 1–3 completed. The July and October entries record work on lifetime, RAII, independent copies and moved-from objects, including fixes made after review.
+- Module 4 implementation checkpoint accepted. M04-006 remains open for deferred test evidence. The debugging checks passed in normal and sanitizer builds. Debugging and quiz wrapped up, with a 3/5 difficulty rating for the next standalone debugging session.
+- Module 5 formatter parked mid-implementation. On 2026-11-23, `make run` and `make run-sanitized` passed one integer output check and the `int`/`double` compile-time checks. Targeted probes exposed scalar and container issues M05-001 through M05-007 on that review snapshot. Full review and acceptance evidence are pending. On resumption, check each snapshot finding against the implementation as it exists then. [Exercise](exercises/module-05-templates-type-deduction/README.md) · [Saved questions and independent recovery](exercises/module-05-templates-type-deduction/questions.md)
+- Modules 6–15 have specifications and briefs. There is no recorded implementation for these modules. See their dispositions in the [curriculum](curriculum.md).
+
+<details>
+<summary>Retired module schedule · November 2026</summary>
+
+The 2026-11-21 estimate assumed about 10 focused hours per week for implementation, debugging, review and handoff, with recalibration proposed after Module 6. The project curriculum superseded these target dates on 2026-12-01.
 
 | Module | Target finish |
 |---|---|
@@ -22,7 +37,9 @@ Proposed 2026-11-21, assuming about 10 focused hours per week. Dates include imp
 | 14 — Build and test integration | Feb 14 |
 | 15 — Order-book replay capstone | Mar 7 |
 
-Module 8 spans the year-end holidays. The capstone has three weeks for design and replay, differential testing, then measurement and review. The first paper-trading pass follows Module 15.
+The estimate allowed for the year-end holidays during Module 8 and three weeks of capstone work before the first paper-trading pass.
+
+</details>
 
 ## 2026-11-21 — Module 4 wrap-up
 
@@ -162,7 +179,9 @@ Module 8 spans the year-end holidays. The capstone has three weeks for design an
   - Prefer `value > 0` for numeric clarity; pointer truthiness is idiomatic for pointers.
   - Members are initialized in declaration order, not member-initializer-list order; compilers warn when the written order differs.
 
-## Session Rules
+## Historical module session rules
+
+These rules accompanied the module sequence above. Current mentoring and session guidance lives in [AGENTS.md](AGENTS.md).
 
 - Work through modules one by one.
 - Avoid expanding scope beyond the current module unless explicitly requested.

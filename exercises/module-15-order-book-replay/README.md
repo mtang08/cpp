@@ -1,5 +1,7 @@
 # Module 15 — Order-Book Replay Application
 
+This is the original capstone specification. Start the current project with [Reconstruct the open orders](../../projects/order-book-replay/README.md).
+
 ## For you
 
 ### Goal
