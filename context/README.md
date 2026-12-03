@@ -18,6 +18,6 @@ Start the C++ project with single-instrument order-book replay. It draws on an e
 
 ## November project decisions
 
-The earlier plan targeted a move into a C++ systems role at a quant firm around February 2028. The internal team switch had its own preparation workflow. HRT's Core Markets and Options Trading Accel roles illustrated two areas of interest. Interview practice was mostly paused until about July 2027 in that plan. The December redesign gives algorithms a small, flexible maintenance share.
+The earlier plan targeted a move into a C++ systems role at a quant firm around February 2028. The internal team switch had its own preparation workflow. HRT's Core Markets and Options Trading Accel roles illustrated two areas of interest. Interview practice was mostly paused until about July 2027 in that plan. The current [weekly rhythm](../docs/LEARNING_PLAYBOOK.md#weekly-rhythm) includes NeetCode topic blocks, contests and flexible Sunday practice. The learner brings substantial LeetCode and competitive programming experience.
 
 The October and November roadmap envisioned replay after the C++ modules, then a thin crypto paper-trading system, simulated exchange connectivity, order entry, recovery and eventually a second asset class. These remain possible scenarios. Choose among them as a real need emerges. C++ remains central, and Python is available for offline analysis if needed.

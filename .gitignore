@@ -9,3 +9,5 @@ buggy
 /exercises/module-*/exercise-no-elide
 /debugging/module-*/challenge
 /debugging/module-*/challenge-sanitized
+/projects/order-book-replay/.build/
+.DS_Store

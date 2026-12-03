@@ -15,7 +15,7 @@ The learner builds and evolves a C++20 data-intensive system. Read [goals and ba
 
 Read the [instructor skill](.agents/skills/cpp-module-instructor/SKILL.md) once when a conversation first needs repository-backed teaching. The instructor may delegate its listed specialist tasks. Honor requests for a different setting or a single-agent session. Follow the [teacher workflow](context/teaching-workflow.md) for the active project or an explicitly resumed module.
 
-Infer the mode from the learner’s words. The [learning playbook](docs/LEARNING_PLAYBOOK.md) gives examples.
+Infer the mode from the learner’s words. When adapting the curriculum, use the [learning playbook](docs/LEARNING_PLAYBOOK.md) for the goals and reasoning behind it. Use the dashboard’s weekly rhythm for available time and the C++ checkpoint for engineering and reading objectives. Resume unfinished investigations at handoff.
 
 | Mode | Response |
 |---|---|

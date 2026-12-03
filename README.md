@@ -4,7 +4,9 @@ Open the [learning playbook](docs/LEARNING_PLAYBOOK.md) for the study launcher, 
 
 **Start here.** Reconstruct the open orders for one instrument from a short recording. The first milestone ends with a runnable check of an empty book and two adds. [First engineering problem](projects/order-book-replay/README.md)
 
-Use the [current checkpoint](progress.md#current-problem) to resume work. The [curriculum](curriculum.md) covers the weekly plan, reading and reusable exercises.
+In the replay project directory, run your own check with `make run` or `make run-sanitized`. Both use `main.cpp` by default. If your check spans several files, supply them together, for example `make run SOURCES='checks.cpp replay.cpp'`.
+
+Use the [current checkpoint](progress.md#current-problem) to resume work. The [engineering progression](curriculum.md#engineering-progression) previews upcoming problems and their learning value.
 
 **ChatGPT Instant** is your study partner. Ask about a concept, paste a small snippet, or talk through a prediction. Include the relevant requirement or error message when it matters.
 

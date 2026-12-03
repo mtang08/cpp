@@ -6,6 +6,8 @@
 
 **Next session.** Reach [milestone 1](projects/order-book-replay/README.md#milestones). From an empty book, replay the two adds and get one runnable check to confirm the outcomes, active counts (0 → 1 → 2), and both lookups after each step. Once it passes, the next objective is the partial execution and rejected execution in milestone 2. If interrupted, resume at the first unchecked or failing row.
 
+**Current reading.** In [A Tour of C++](https://www.stroustrup.com/tour3.html), revisit containers and resource management. For a reference to a `std::vector` element held across a `push_back`, predict when the reference remains usable and explain what a change in capacity means for that prediction. Relate it to the buffer-lifetime finding below.
+
 ## Engineering evidence
 
 - **Prior finding relevant to the reading.** In Module 4, the learner explained how replacing a buffer's allocation affects a pointer into its old storage while a reference to the buffer object still observes its current contents. [October implementation checkpoint](#2026-10-10--implementation-checkpoint-handoff)

@@ -14,26 +14,60 @@ At each handoff, the mentor proposes the next engineering objective and the evid
 
 ## Engineering progression
 
-| Capability | Scenario and observable outcome |
-|---|---|
-| 1. Reconstruct state correctly | Start with typed events for one instrument. After each accepted or rejected event, explain and verify which orders remain. |
-| 2. Make replay usable by someone else | Once the state behavior holds, take a short recorded input from an operator. Reproduce the result on a second run and identify where a bad record affected replay. |
-| 3. Characterize capacity | An operator has a larger recording or a time budget. Establish throughput, memory use and variability on a stated workload. Use the evidence to evaluate one change. |
-| 4. Handle live input and load | A feed arrives in fragments and bursts. Show what happens when the consumer falls behind or disconnects. If shared or concurrent work becomes worthwhile, check ordering and shutdown against the single-threaded behavior. |
-| 5. Recover across failures | A producer and consumer can fail independently. State which events a recovering consumer may have missed or seen twice, then test the guarantee under interruption and retry. |
-| 6. Operate and evolve the system | Another engineer must distinguish a slow feed from a slow consumer and safely change one component. Use an incident scenario and a compatibility check to show they can do both. |
+**Current objective.** Reconstruct open orders from typed events for one instrument. Its [problem contract](projects/order-book-replay/README.md) sets the acceptance criteria. The three candidates below build on that state. At handoff the mentor can split, reorder or replace them. For example, bring independent checking forward if two traces disagree about which order is open.
 
-Each row gives the mentor a direction for a future problem. Specify the immediate problem when its starting state is known. Trading scenarios, including simulated order entry, can supply the motivating workload when useful.
+### Candidate 1 · What quantity is available at the best price?
+
+A consumer wants the highest bid and lowest ask after each event, with the total remaining quantity at each quoted price. An empty side needs a recognizable result. This makes consistency between individual orders and price-level observations testable.
+
+**Evidence.** With two bids of 3 and 5 units at 100 ticks and one at 99, the best bid shows 8 units at 100. Execute 2 units against the first bid and expect 6. Remove both bids at 100 and the best price moves to 99. Check what the other side shows throughout.
+
+**Revisit at pickup.** Decide whether the consumer needs deeper levels and what should happen if a level total exceeds the supported quantity range. The original capstone has examples for both. [Replay queries](exercises/module-15-order-book-replay/README.md#queries)
+
+### Candidate 2 · Can an operator replay a recording and locate a bad record?
+
+An operator has a file from an incident. They need a reproducible final state and enough context to locate a rejected record. This introduces external input, the lifetime of parsed data, and the distinction between a bad event and an interrupted read.
+
+**Evidence.** Replay a short recording with a malformed line between valid events. Check the reported line and reason, the treatment of later events, and the final counts and state. Try an unreadable file and verify the operator can distinguish that outcome from processing a recording to its end.
+
+**Revisit at pickup.** Choose the smallest useful input format and settle the policy for continuing after an error. The archived parser and CLI contracts supply examples of diagnostics and exit behavior. [Parsing](exercises/module-12-error-handling/README.md) · [CLI integration](exercises/module-14-testable-maintainable-cpp/README.md)
+
+### Candidate 3 · Would a replay error show up in a longer recording?
+
+Two faulty replays can end with the same order count. Compare per-event outcomes and query results with an independent account of the expected state. Use repeatable workloads with different event mixes and active-order counts. This develops judgment about independent checks, coverage and how to reproduce a discrepancy.
+
+**Evidence.** Repeat a sequence with partial fills, cancellations, ID reuse and rejected events. Check agreement after each event. Show that a changed expectation produces a mismatch and that someone else can reproduce the first disagreement from the input prefix.
+
+**Revisit at pickup.** Identify which invariants the short examples already cover and which interactions justify a longer workload. Choose its size and mix from that gap. Save a representative workload for later capacity measurements. [Capstone checks](exercises/module-15-order-book-replay/README.md#check) · [Workload comparisons](exercises/module-08-memory-layout-cache-performance/README.md)
+
+### Medium-term directions
+
+| Capability | Scenario that would justify it | Evidence to look for |
+|---|---|---|
+| Multi-instrument correctness | An operator wants several instruments in one recording. | Interleave updates and verify that a change for one instrument leaves the others’ queries correct. [Event analytics](exercises/module-07-stl-algorithms-lambdas/README.md) |
+| Capacity and data layout | Memory use or processing time exceeds a stated budget on a representative recording. | Measure throughput, memory and run-to-run variability. Locate the cost, evaluate a change and recheck equivalent results. |
+| Live input and backpressure | A feed arrives in fragments and bursts that outpace the consumer. | Explain observed behavior during a burst, at disconnect and on shutdown. If concurrency helps meet the budget, verify ordering and resource bounds under load. |
+| Persistence and recovery | Replay must resume after interruption, or a sender retries an event whose outcome it missed. | Interrupt at a known point and compare the recovered state with the intended history. Account for missing and repeated events. |
+| Observability and maintainability | Another engineer must diagnose a delayed book or change the recording format. | Give them an incident to distinguish upstream delay from slow processing, or an older recording against which to check compatibility. |
+| Distributed behavior | Independent consumers, failure isolation or a measured single-host limit motivates multiple processes or hosts. | Define the order and freshness a client can rely on. Interrupt communication and check client observations during the outage and after recovery. |
+
+### Long-term capabilities
+
+Aim to specify the guarantees a consumer needs, show that a system meets them on a representative workload, explain where time and memory go, and operate it through changes and partial failures. Eventually, use those skills to decide when work can safely run concurrently or across machines. Simulated trading infrastructure is one possible setting: follow market data through exchange connectivity and simulated order entry, then reconcile outstanding orders after a disconnect. The same capabilities apply to a recording service or another data-intensive system.
 
 ## First two weeks and weekly rhythm
 
-Begin replay in the first engineering session. Use up to two 90-minute foundation sessions over these first two weeks to refresh whichever basics the work brings into question. Good first candidates are object lifetime when data changes, standard container operations and invalidation, and how a caller observes an error. Use a normal and sanitized test run to revisit build tooling, undefined behavior and debugging on code you wrote. At the end of the second week, carry open questions into project work or the regular reading block. The bridge ends there.
+Begin replay in the first engineering session. During the first two weeks, use Sunday reading or a focused investigation during engineering to revisit object lifetime, container invalidation, error handling or build tooling when the work calls for it. Carry remaining questions forward with the checkpoint.
 
-Budget roughly **6–8 hours per week**. A 6½-hour week could hold two 2-hour engineering sessions, 90 minutes of foundations, and an hour of algorithms or interview practice. Scale loosely around 60/25/15. On a busy week, keep whichever project session fits and resume at your usual pace. Change the maintenance share when an interview or another concrete need warrants it.
+The dashboard schedules Engineering, Foundations and Algorithms. The playbook gives the recurring week and its rationale. A scheduled block picks up the current objective and can end with an experiment, finding or open question. [Weekly rhythm](docs/LEARNING_PLAYBOOK.md#weekly-rhythm)
 
 ## Foundational reading
 
-The mentor supplies one reading objective alongside the engineering problem. Start with the first row during the two-week bridge, then follow the sequence below. Move on when you can explain the behavior in a fresh example. A brief discussion is enough. Skip familiar material and redirect a block when a project result raises a more consequential question.
+Start with the first reading objective. The mentor can redirect a reading block when a project result raises a more consequential question. Skip familiar material and keep building while a reading question is open.
+
+**Starting point.** C++ work already provides evidence about RAII, value semantics and object lifetime. In Module 4, for example, the learner explained why a reference to a buffer object survives replacement of its storage while a pointer into the old allocation becomes invalid. The first objective extends that reasoning to standard containers. [Engineering evidence](progress.md#engineering-evidence)
+
+The learner has read OSTEP’s virtualization and concurrency sections and previously studied networking with *A Top-Down Approach*. Use that background to investigate host and network behavior as replay expands. Revisiting networking chapters 1–5 remains planned. For Kafka and DDIA, the record establishes chapter priorities and leaves reading progress open. [Study background](context/README.md#background-and-preferences)
 
 | Default order | Reading objective |
 |---|---|
@@ -46,6 +80,8 @@ The mentor supplies one reading objective alongside the engineering problem. Sta
 **Retained chapter priorities.** Kafka, 2nd ed. — P0 chapters 1, 3, 4, 6–8 and P1 chapters 9, 13, 14. DDIA, 2nd ed. — P0 chapters 2, 4–10, 12 and P1 chapters 1, 3, 13. Use these selections from the local systems-practice reading packs when choosing the next topic.
 
 **Just-in-time references.** Use *Effective C++* for resource management and interface decisions, *Effective Modern C++* for deduction and move semantics, and *C++ Concurrency in Action* when shared work raises an ordering or shutdown question. Advanced templates, lock-free structures and hardware tuning can wait for a problem that merits depth.
+
+**Retention.** Use brief spaced review for mechanisms worth recalling later. A verified engineering finding can become a question about a different workload or failure scenario. Keep an active blocker with the project until the learner has investigated it. [Practice from engineering work](../systems-practice/AUTHORING.md#practice-from-engineering-work)
 
 ## Modules
 
